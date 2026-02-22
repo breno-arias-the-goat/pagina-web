@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Examples — Uni-Ball Design System</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        body {
+            padding: 2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8d8d8d;
+            margin: 2rem 0 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Card Examples</h1>
+
+    <p class="section-label">Variants</p>
+    <div class="card-grid">
+        <div class="card">
+            <div class="card__header">
+                <h3 class="card__title">Default Card</h3>
+                <p class="card__subtitle">Resting state</p>
+            </div>
+            <div class="card__body">Standard card with a subtle shadow, used for grouping content.</div>
+            <div class="card__footer"><button class="btn btn--primary btn--sm">Action</button></div>
+        </div>
+        <div class="card card--elevated">
+            <div class="card__header">
+                <h3 class="card__title">Elevated Card</h3>
+            </div>
+            <div class="card__body">Deeper shadow for featured content or announcements.</div>
+        </div>
+        <div class="card card--outlined">
+            <div class="card__header">
+                <h3 class="card__title">Outlined Card</h3>
+            </div>
+            <div class="card__body">Border only — no shadow. Good for secondary content.</div>
+        </div>
+        <div class="card card--filled">
+            <div class="card__header">
+                <h3 class="card__title">Filled Card</h3>
+            </div>
+            <div class="card__body">Subtle tinted background for content blocks inside surfaces.</div>
+        </div>
+    </div>
+
+    <p class="section-label">Interactive Card</p>
+    <div class="card-grid">
+        <div class="card card--interactive" tabindex="0" role="button">
+            <div class="card__header">
+                <h3 class="card__title">Clickable Card</h3>
+                <p class="card__subtitle">Hover to see lift effect</p>
+            </div>
+            <div class="card__body">Entire card is interactive. Lifts on hover.</div>
+        </div>
+    </div>
+</body>
+
+</html>

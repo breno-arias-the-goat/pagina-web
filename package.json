@@ -1,0 +1,31 @@
+{
+    "name": "uni-ball-design-system",
+    "version": "1.0.0",
+    "description": "Design System premium para o site de vendas da caneta Uni-Ball Micro Deluxe",
+    "keywords": [
+        "design-system",
+        "uni-ball",
+        "pen",
+        "css",
+        "react",
+        "tokens"
+    ],
+    "author": "Uni-Ball Design Team",
+    "license": "UNLICENSED",
+    "private": true,
+    "scripts": {
+        "dev": "echo 'No dev server — open html-templates/ directly in browser'",
+        "lint:json": "find . -name '*.json' -not -path '*/node_modules/*' | xargs -I {} node -e \"JSON.parse(require('fs').readFileSync('{}'))\" && echo 'All JSON valid'",
+        "docs": "echo 'Documentation is in 5-documentation/'"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "files": [
+        "1-foundations/",
+        "2-components/",
+        "3-patterns/",
+        "7-code/",
+        "8-tokens/"
+    ]
+}

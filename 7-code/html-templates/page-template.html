@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Precision writing instruments for those who think in ink — Uni-Ball.">
+    <title>Uni-Ball — Write Your Story</title>
+
+    <!-- Design System -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        /* ── Page-specific ── */
+
+        /* HERO */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--gradient-dark-hero);
+            padding: 8rem var(--space-6) 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ambient silver glow behind hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 80vw;
+            height: 60vh;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center,
+                    rgba(174, 174, 178, 0.10) 0%,
+                    rgba(174, 174, 178, 0.04) 40%,
+                    transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero__inner {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero__eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-silver-60);
+            display: block;
+            margin-bottom: 1.5rem;
+            animation: fadeDown 600ms var(--ease-entrance) both;
+        }
+
+        .hero__headline {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin: 0 0 1.75rem;
+            color: #f5f5f7;
+            animation: fadeUp 700ms var(--ease-entrance) both;
+        }
+
+        .hero__headline em {
+            font-style: normal;
+        }
+
+        .hero__headline .shimmer {
+            animation: silverShimmer 4s linear infinite;
+        }
+
+        .hero__sub {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--color-text-secondary);
+            line-height: var(--leading-relaxed);
+            margin: 0 0 2.5rem;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeUp 700ms 120ms var(--ease-entrance) both;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 700ms 240ms var(--ease-entrance) both;
+        }
+
+        /* Silver floating accent orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(174, 174, 178, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-orb--1 {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-orb--2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out 2s infinite;
+        }
+
+        /* SECTION BASE */
+        .page-section {
+            padding: 7rem var(--space-6);
+        }
+
+        .page-section--white {
+            background-color: #ffffff;
+        }
+
+        .page-section--subtle {
+            background-color: #f5f5f7;
+        }
+
+        .page-section--dark {
+            background-color: #000000;
+        }
+
+        .page-section--near-black {
+            background-color: #1c1c1e;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header--left {
+            text-align: left;
+            margin-left: 0;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .section-body {
+            font-size: 1.0625rem;
+            color: var(--color-text-secondary);
+            line-height: var(--leading-relaxed);
+            margin: 0;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--color-surface);
+            border-radius: 1.5rem;
+            border: 1px solid var(--color-border-subtle);
+            padding: 2rem;
+            cursor: pointer;
+            transition:
+                box-shadow 300ms var(--ease-standard),
+                transform 300ms var(--ease-spring),
+                border-color 200ms ease;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--color-silver-30);
+        }
+
+        .product-card__category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            margin: 0 0 0.75rem;
+        }
+
+        .product-card__name {
+            font-family: var(--font-heading);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--color-text-primary);
+            margin: 0 0 0.5rem;
+        }
+
+        .product-card__desc {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            margin: 0 0 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-card__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-family: var(--font-heading);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .product-swatch {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+        }
+
+        /* FEATURE BENTO GRID */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-cell {
+            background-color: #1c1c1e;
+            border-radius: 1.5rem;
+            border: 1px solid #3a3a3c;
+            padding: 2.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bento-cell--a {
+            grid-column: span 7;
+        }
+
+        .bento-cell--b {
+            grid-column: span 5;
+        }
+
+        .bento-cell--c {
+            grid-column: span 5;
+        }
+
+        .bento-cell--d {
+            grid-column: span 7;
+        }
+
+        @media (max-width: 768px) {
+
+            .bento-cell--a,
+            .bento-cell--b,
+            .bento-cell--c,
+            .bento-cell--d {
+                grid-column: span 12;
+            }
+        }
+
+        .bento-cell__tag {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #86868b;
+            margin: 0 0 1rem;
+        }
+
+        .bento-cell__title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #f5f5f7;
+            margin: 0 0 0.75rem;
+        }
+
+        .bento-cell__desc {
+            font-size: var(--text-sm);
+            color: #a1a1a6;
+            line-height: 1.65;
+            margin: 0;
+            max-width: 360px;
+        }
+
+        /* Silver gradient accent line on bento cells */
+        .bento-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 1.5px;
+            background: var(--gradient-silver-subtle);
+            opacity: 0.6;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat__num {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: #f5f5f7;
+            line-height: 1;
+        }
+
+        .stat__label {
+            font-size: var(--text-sm);
+            color: #86868b;
+            margin-top: 0.5rem;
+        }
+
+        /* TESTIMONIAL */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: #1c1c1e;
+            border: 1px solid #3a3a3c;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        .testimonial-card__quote {
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            color: #e5e5ea;
+            margin: 0 0 1.5rem;
+            font-style: normal;
+        }
+
+        .testimonial-card__author {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+        }
+
+        .testimonial-card__avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #3a3a3c;
+        }
+
+        .testimonial-card__name {
+            font-weight: 600;
+            color: #f5f5f7;
+            font-size: 0.875rem;
+            display: block;
+        }
+
+        .testimonial-card__role {
+            font-size: 0.75rem;
+            color: #86868b;
+            display: block;
+            margin-top: 0.125rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 3rem var(--space-6);
+            border-top: 1px solid #2c2c2e;
+            background-color: #000;
+        }
+
+        .footer__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer__brand {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #f5f5f7;
+        }
+
+        .footer__links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer__links a {
+            font-size: 0.8125rem;
+            color: #6e6e73;
+            text-decoration: none;
+            transition: color 150ms;
+        }
+
+        .footer__links a:hover {
+            color: #f5f5f7;
+        }
+
+        .footer__copy {
+            font-size: 0.75rem;
+            color: #636366;
+        }
+
+        /* NAVBAR brand override */
+        .nav-brand {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--color-text-primary);
+        }
+
+        /* Page-level dark-on-white section override */
+        [data-theme="light"] .bento-cell {
+            background-color: var(--color-bg-subtle);
+            border-color: var(--color-border);
+        }
+
+        [data-theme="light"] .bento-cell__title {
+            color: var(--color-text-primary);
+        }
+
+        [data-theme="light"] .bento-cell__desc {
+            color: var(--color-text-secondary);
+        }
+
+        [data-theme="light"] .stat__num {
+            color: var(--color-text-primary);
+        }
+
+        [data-theme="light"] .testimonial-card {
+            background-color: var(--color-bg-subtle);
+            border-color: var(--color-border);
+        }
+
+        [data-theme="light"] .testimonial-card__quote {
+            color: var(--color-text-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ─────────────────────────────────── -->
+    <header class="navbar" id="navbar">
+        <div class="navbar__inner">
+            <div class="navbar__brand">
+                <span class="nav-brand">uni·ball</span>
+            </div>
+            <nav class="navbar__nav" aria-label="Main navigation">
+                <a href="#products" class="navbar__link navbar__link--active">Products</a>
+                <a href="#collections" class="navbar__link">Collections</a>
+                <a href="#technology" class="navbar__link">Technology</a>
+                <a href="#about" class="navbar__link">About</a>
+            </nav>
+            <div class="navbar__actions">
+                <button class="btn btn--ghost btn--sm" style="min-height:2rem">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    Search
+                </button>
+                <button class="btn btn--primary btn--sm" style="min-height:2rem">Shop</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── HERO ─────────────────────────────────────── -->
+    <section class="hero" aria-label="Hero">
+        <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+        <div class="hero__inner">
+            <span class="hero__eyebrow">The new uni-ball AIR Series</span>
+            <h1 class="hero__headline">
+                Write Your<br>
+                <span class="text-shimmer-silver">Story.</span>
+            </h1>
+            <p class="hero__sub">
+                Precision liquid ink, engineered for flow.
+                A pen that keeps pace with every thought.
+            </p>
+            <div class="hero__actions">
+                <button class="btn btn--silver btn--lg">Discover the AIR Series</button>
+                <button class="btn btn--ghost btn--lg" style="color:#f5f5f7;border-color:#3a3a3c">View All Pens</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── STATS ─────────────────────────────────────── -->
+    <section class="page-section page-section--dark" aria-label="Key stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="reveal reveal--up">
+                    <p class="stat__num" data-count-to="2500000">0</p>
+                    <p class="stat__label">Pens sold worldwide</p>
+                </div>
+                <div class="reveal reveal--up reveal--delay-2">
+                    <p class="stat__num" data-count-to="47">0</p>
+                    <p class="stat__label">Countries served</p>
+                </div>
+                <div class="reveal reveal--up reveal--delay-3">
+                    <p class="stat__num" data-count-to="75">0</p>
+                    <p class="stat__label">Years of innovation</p>
+                </div>
+                <div class="reveal reveal--up reveal--delay-4">
+                    <p class="stat__num" data-count-to="98">0</p>
+                    <p class="stat__label">% satisfaction rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PRODUCTS ───────────────────────────────────── -->
+    <section class="page-section page-section--white" id="products" aria-label="Featured products">
+        <div class="container">
+            <div class="section-header reveal reveal--up">
+                <span class="section-eyebrow">Products</span>
+                <h2 class="section-title" style="color:#1d1d1f">Crafted for every hand.</h2>
+                <p class="section-body">Every pen in our lineup is engineered for a specific style of writing — from
+                    quick notes to careful drafting.</p>
+            </div>
+
+            <div class="product-grid stagger-parent">
+                <div class="product-card reveal reveal--up">
+                    <p class="product-card__category">Rollerball</p>
+                    <h3 class="product-card__name">AIR Series</h3>
+                    <p class="product-card__desc">Liquid ink flows freely — your thoughts without friction.</p>
+                    <div class="product-card__footer">
+                        <span class="product-price">$12.99</span>
+                        <span class="badge badge--default">Bestseller</span>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal--up">
+                    <p class="product-card__category">Gel</p>
+                    <h3 class="product-card__name">ONE Series</h3>
+                    <p class="product-card__desc">Pigment-based gel ink — vivid, bold, long-lasting colour.</p>
+                    <div class="product-card__footer">
+                        <span class="product-price">$9.99</span>
+                        <span class="badge badge--success">In Stock</span>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal--up">
+                    <p class="product-card__category">Micro Rollerball</p>
+                    <h3 class="product-card__name">EYE Series</h3>
+                    <p class="product-card__desc">0.5mm precision tip for fine detail and careful annotation.</p>
+                    <div class="product-card__footer">
+                        <span class="product-price">$8.49</span>
+                        <span class="badge badge--warning">Low Stock</span>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal--up">
+                    <p class="product-card__category">Premium</p>
+                    <h3 class="product-card__name">SIGNO Series</h3>
+                    <p class="product-card__desc">Gel-based with an ultra-smooth cap for premium everyday writing.</p>
+                    <div class="product-card__footer">
+                        <span class="product-price">$14.99</span>
+                        <span class="badge badge--silver">New</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── BENTO FEATURES ─────────────────────────────── -->
+    <section class="page-section page-section--near-black" id="technology" aria-label="Technology features">
+        <div class="container">
+            <div class="section-header reveal reveal--up" style="max-width:100%;text-align:left;margin-bottom:2.5rem">
+                <span class="section-eyebrow" style="color:#86868b">Technology</span>
+                <h2 class="section-title" style="color:#f5f5f7">Precision at every <span
+                        class="text-shimmer-silver">point.</span></h2>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-cell bento-cell--a reveal reveal--left">
+                    <p class="bento-cell__tag">Ink Technology</p>
+                    <h3 class="bento-cell__title">Liquid Ink Flow Control</h3>
+                    <p class="bento-cell__desc">Our patented ink-flow system delivers consistent output even at extreme
+                        angles — no skipping, no bleeding, no compromise.</p>
+                </div>
+                <div class="bento-cell bento-cell--b reveal reveal--right">
+                    <p class="bento-cell__tag">Durability</p>
+                    <h3 class="bento-cell__title">1,200m of Smooth Writing</h3>
+                    <p class="bento-cell__desc">Each cartridge is tested to deliver over 1,200 metres of continuous ink
+                        — built to outlast the page.</p>
+                </div>
+                <div class="bento-cell bento-cell--c reveal reveal--left">
+                    <p class="bento-cell__tag">Sustainability</p>
+                    <h3 class="bento-cell__title">80% Recycled Materials</h3>
+                    <p class="bento-cell__desc">The barrel is made from post-consumer recycled plastic without
+                        compromising strength or feel.</p>
+                </div>
+                <div class="bento-cell bento-cell--d reveal reveal--right">
+                    <p class="bento-cell__tag">Ergonomics</p>
+                    <h3 class="bento-cell__title">Designed for Long Sessions</h3>
+                    <p class="bento-cell__desc">Balanced weight distribution and a soft-touch grip zone reduce hand
+                        fatigue during extended writing. Inspired by decades of user feedback.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ───────────────────────────────── -->
+    <section class="page-section page-section--dark" aria-label="Testimonials">
+        <div class="container">
+            <div class="section-header reveal reveal--up">
+                <span class="section-eyebrow" style="color:#86868b">Reviews</span>
+                <h2 class="section-title" style="color:#f5f5f7">Loved by writers <span
+                        class="text-gradient-silver">everywhere.</span></h2>
+            </div>
+
+            <div class="testimonial-grid stagger-parent">
+                <figure class="testimonial-card reveal reveal--up">
+                    <blockquote class="testimonial-card__quote">"The AIR Series changed how I take notes. The ink glides
+                        across the page like nothing I've used before."</blockquote>
+                    <figcaption class="testimonial-card__author">
+                        <div class="testimonial-card__avatar"></div>
+                        <div>
+                            <strong class="testimonial-card__name">Sofia Nakamura</strong>
+                            <span class="testimonial-card__role">Architect, Tokyo</span>
+                        </div>
+                    </figcaption>
+                </figure>
+                <figure class="testimonial-card reveal reveal--up">
+                    <blockquote class="testimonial-card__quote">"I've been using uni-ball for fifteen years. The quality
+                        is unmatched at this price point. An everyday essential."</blockquote>
+                    <figcaption class="testimonial-card__author">
+                        <div class="testimonial-card__avatar"></div>
+                        <div>
+                            <strong class="testimonial-card__name">Marcus Osei</strong>
+                            <span class="testimonial-card__role">Author, London</span>
+                        </div>
+                    </figcaption>
+                </figure>
+                <figure class="testimonial-card reveal reveal--up">
+                    <blockquote class="testimonial-card__quote">"The EYE Micro is my go-to for technical drawing. The
+                        0.5mm tip never wavers — precise and dependable."</blockquote>
+                    <figcaption class="testimonial-card__author">
+                        <div class="testimonial-card__avatar"></div>
+                        <div>
+                            <strong class="testimonial-card__name">Elena Moretti</strong>
+                            <span class="testimonial-card__role">Industrial Designer, Milan</span>
+                        </div>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA BAND ───────────────────────────────────── -->
+    <section class="page-section page-section--white" style="padding:5rem var(--space-6);text-align:center">
+        <div class="container--narrow reveal reveal--up">
+            <span class="section-eyebrow">Limited Edition</span>
+            <h2 class="section-title" style="color:#1d1d1f;margin-bottom:1rem">The Silver Collection is here.</h2>
+            <p class="section-body" style="margin-bottom:2rem">Three iconic models. One brushed-silver finish. Available
+                while stocks last.</p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn--silver btn--lg">Shop the Collection</button>
+                <button class="btn btn--secondary btn--lg">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <span class="footer__brand">uni·ball</span>
+            <nav class="footer__links" aria-label="Footer">
+                <a href="#">Products</a>
+                <a href="#">Technology</a>
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Accessibility</a>
+            </nav>
+            <p class="footer__copy">© 2025 Uni-Ball Design System</p>
+        </div>
+    </footer>
+
+    <!-- ── JS ─────────────────────────────────────────── -->
+    <script src="../js/animations.js" defer></script>
+    <script>
+        // Theme toggle on scroll (optional: switch to light on product section)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('navbar--scrolled', window.scrollY > 8);
+        }, { passive: true });
+    </script>
+
+</body>
+
+</html>

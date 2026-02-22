@@ -1,0 +1,35 @@
+# Logs & OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Node (if dependencies are added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+.out/
+.cache/
+storybook-static/
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+
+# Env files
+.env
+.env.local
+.env.*
+
+# Temp
+*.tmp
+*.bak

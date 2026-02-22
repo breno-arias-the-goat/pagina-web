@@ -1,0 +1,711 @@
+/**
+ * animations.css — Uni-Ball Design System
+ * ─────────────────────────────────────────
+ * Smooth, purposeful animations in three layers:
+ *   1. Keyframe definitions
+ *   2. Scroll-reveal utility classes (driven by animations.js)
+ *   3. Micro-interaction states (applied directly on hover/focus/active)
+ *
+ * Import after variables.css and global.css.
+ */
+
+/* ══════════════════════════════════════════
+   1. KEYFRAMES
+   ══════════════════════════════════════════ */
+
+/* Fade ─────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Slide + Fade ─────────────────────────── */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(32px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeRight {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale ────────────────────────────────── */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleInUp {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Blur-in (glassmorphism reveal) ────────── */
+@keyframes blurIn {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* Shimmer (skeleton loading) ───────────── */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Pulse (attention / status) ───────────── */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.85;
+    }
+}
+
+/* Bounce (spring entry) ────────────────── */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    80% {
+        transform: scale(0.97);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Spin (loaders) ───────────────────────── */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Float (decorative CTAs, badges) ──────── */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Draw line (underlines, borders) ──────── */
+@keyframes drawLine {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    to {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+
+/* ══════════════════════════════════════════
+   2. SCROLL-REVEAL UTILITIES
+      Add .reveal to any element; animations.js
+      adds .is-visible once it enters the viewport.
+   ══════════════════════════════════════════ */
+
+/* Base state — hidden until visible */
+.reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition: none;
+    /* JS adds class; CSS drives the animation */
+}
+
+/* Trigger — added by animations.js */
+.reveal.is-visible {
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0, 0.38, 0.9);
+    animation-duration: 600ms;
+}
+
+/* Variants */
+.reveal--fade.is-visible {
+    animation-name: fadeIn;
+}
+
+.reveal--up.is-visible {
+    animation-name: fadeUp;
+}
+
+.reveal--down.is-visible {
+    animation-name: fadeDown;
+}
+
+.reveal--left.is-visible {
+    animation-name: fadeLeft;
+}
+
+.reveal--right.is-visible {
+    animation-name: fadeRight;
+}
+
+.reveal--scale.is-visible {
+    animation-name: scaleIn;
+}
+
+.reveal--blur.is-visible {
+    animation-name: blurIn;
+}
+
+.reveal--bounce.is-visible {
+    animation-name: bounceIn;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Stagger delays (use on children inside a .stagger-parent) */
+.stagger-parent .reveal:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.stagger-parent .reveal:nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.stagger-parent .reveal:nth-child(3) {
+    animation-delay: 160ms;
+}
+
+.stagger-parent .reveal:nth-child(4) {
+    animation-delay: 240ms;
+}
+
+.stagger-parent .reveal:nth-child(5) {
+    animation-delay: 320ms;
+}
+
+.stagger-parent .reveal:nth-child(6) {
+    animation-delay: 400ms;
+}
+
+.stagger-parent .reveal:nth-child(n+7) {
+    animation-delay: 480ms;
+}
+
+/* Duration modifiers */
+.reveal--fast {
+    animation-duration: 350ms !important;
+}
+
+.reveal--slow {
+    animation-duration: 900ms !important;
+}
+
+.reveal--slower {
+    animation-duration: 1200ms !important;
+}
+
+/* Delay helpers */
+.reveal--delay-1 {
+    animation-delay: 100ms;
+}
+
+.reveal--delay-2 {
+    animation-delay: 200ms;
+}
+
+.reveal--delay-3 {
+    animation-delay: 300ms;
+}
+
+.reveal--delay-4 {
+    animation-delay: 400ms;
+}
+
+.reveal--delay-5 {
+    animation-delay: 500ms;
+}
+
+
+/* ══════════════════════════════════════════
+   3. MICRO-INTERACTIONS
+   ══════════════════════════════════════════ */
+
+/* ─── Buttons ─── */
+.btn {
+    transition:
+        background-color 200ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        color 200ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        border-color 200ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        box-shadow 200ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        transform 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        opacity 200ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97) translateY(0);
+}
+
+/* ─── Cards ─── */
+.card {
+    transition:
+        box-shadow 300ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 200ms ease;
+}
+
+.card--interactive:hover {
+    transform: translateY(-4px) scale(1.005);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.10), 0 24px 48px rgba(0, 0, 0, 0.08);
+}
+
+.card--interactive:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition-duration: 100ms;
+}
+
+/* ─── Links ─── */
+a {
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+/* ─── Inputs ─── */
+.input {
+    transition:
+        border-color 180ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        box-shadow 180ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        background-color 180ms ease;
+}
+
+.form-label {
+    transition: color 150ms ease;
+}
+
+.form-field:focus-within .form-label {
+    color: var(--color-interactive);
+}
+
+/* ─── Navbar ─── */
+.navbar {
+    transition:
+        box-shadow 300ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        background-color 300ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        backdrop-filter 300ms ease;
+}
+
+.navbar__link {
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+    position: relative;
+}
+
+/* Animated underline on active nav link */
+.navbar__link--active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-interactive);
+    border-radius: 9999px;
+    transform: translateX(-50%);
+    animation: scaleIn 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ─── Tabs ─── */
+.tabs__tab {
+    transition: color 200ms ease, background-color 200ms ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tabs--underline .tabs__tab--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-interactive);
+    animation: drawLine 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ─── Badges ─── */
+.badge {
+    transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 150ms ease;
+}
+
+.badge:hover {
+    transform: scale(1.06);
+}
+
+/* ─── Alert dismissal ─── */
+.alert {
+    transition: opacity 240ms ease, transform 240ms cubic-bezier(0.2, 0, 1, 0.9),
+        max-height 400ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.alert.is-dismissing {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+    overflow: hidden;
+}
+
+/* ─── Modal ─── */
+.modal-backdrop {
+    animation: fadeIn 200ms cubic-bezier(0.2, 0, 0.38, 0.9) both;
+}
+
+.modal {
+    animation: scaleInUp 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.modal-backdrop.is-closing {
+    animation: fadeOut 200ms cubic-bezier(0.2, 0, 1, 0.9) both;
+}
+
+.modal-backdrop.is-closing .modal {
+    animation: scaleIn 200ms cubic-bezier(0.2, 0, 1, 0.9) reverse both;
+}
+
+/* ─── FAQ accordion ─── */
+.faq__icon {
+    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.faq__item--open .faq__icon {
+    transform: rotate(180deg);
+}
+
+.faq__answer {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 350ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        opacity 280ms ease;
+    opacity: 0;
+}
+
+.faq__item--open .faq__answer {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* ─── Ripple (for buttons, click feedback) ─── */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    animation: rippleOut 500ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    pointer-events: none;
+}
+
+.btn--secondary .ripple,
+.btn--ghost .ripple {
+    background: rgba(15, 98, 254, 0.15);
+}
+
+@keyframes rippleOut {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+
+/* ══════════════════════════════════════════
+   4. LOADING STATES
+   ══════════════════════════════════════════ */
+
+/* Skeleton shimmer — Apple silver */
+.skeleton {
+    background: linear-gradient(90deg,
+            #e5e5ea 25%,
+            #f5f5f7 50%,
+            #e5e5ea 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+    border-radius: var(--radius-md);
+}
+
+[data-theme="dark"] .skeleton {
+    background: linear-gradient(90deg,
+            #2c2c2e 25%,
+            #3a3a3c 50%,
+            #2c2c2e 75%);
+    background-size: 200% 100%;
+}
+
+.skeleton--text {
+    height: 1em;
+    margin-bottom: 0.5em;
+    width: 100%;
+}
+
+.skeleton--title {
+    height: 1.375em;
+    margin-bottom: 0.75em;
+    width: 58%;
+}
+
+.skeleton--card {
+    height: 200px;
+    width: 100%;
+}
+
+.skeleton--avatar {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+}
+
+/* Spinner — black on light, white on dark */
+.spinner {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2.5px solid rgba(29, 29, 31, 0.12);
+    border-top-color: var(--color-interactive);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+[data-theme="dark"] .spinner {
+    border-color: rgba(255, 255, 255, 0.15);
+    border-top-color: rgba(255, 255, 255, 0.85);
+}
+
+.spinner--sm {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-width: 2px;
+}
+
+.spinner--lg {
+    width: 2rem;
+    height: 2rem;
+    border-width: 3px;
+}
+
+.spinner--white {
+    border-color: rgba(255, 255, 255, 0.2);
+    border-top-color: #fff;
+}
+
+.spinner--dark {
+    border-color: rgba(0, 0, 0, 0.1);
+    border-top-color: #1d1d1f;
+}
+
+
+/* ══════════════════════════════════════════
+   5. FLOATING / DECORATIVE
+   ══════════════════════════════════════════ */
+
+/* Floating badge / accent element */
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.animate-float--slow {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* Page entrance for hero content */
+.hero__headline {
+    animation: fadeUp 700ms cubic-bezier(0.2, 0, 0.38, 0.9) both;
+}
+
+.hero__sub {
+    animation: fadeUp 700ms 120ms cubic-bezier(0.2, 0, 0.38, 0.9) both;
+}
+
+.hero__actions {
+    animation: fadeUp 700ms 240ms cubic-bezier(0.2, 0, 0.38, 0.9) both;
+}
+
+.hero__media {
+    animation: blurIn 800ms 180ms cubic-bezier(0.2, 0, 0.38, 0.9) both;
+}
+
+/* Smooth page transition overlay (add/remove .page-out class via JS) */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--color-bg);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 350ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.page-transition.is-active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+/* ══════════════════════════════════════════
+   6. REDUCED MOTION — always last
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Disable all reveal animations */
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    /* Keep only instant transitions on interactive elements */
+    .btn,
+    .card,
+    .input,
+    .navbar,
+    .tabs__tab,
+    .badge,
+    .alert {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+    }
+
+    .skeleton {
+        animation: none;
+        background: var(--color-gray-20);
+    }
+
+    .spinner {
+        animation-duration: 1s;
+    }
+
+    .animate-float,
+    .animate-pulse {
+        animation: none;
+    }
+
+    .hero__headline,
+    .hero__sub,
+    .hero__actions,
+    .hero__media {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}

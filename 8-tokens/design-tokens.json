@@ -1,0 +1,102 @@
+{
+    "$schema": "https://uni-ball.design/tokens/schema/v1",
+    "name": "Uni-Ball Design System",
+    "version": "1.0.0",
+    "color": {
+        "brand": {
+            "primary": "#000000",
+            "secondary": "#FFFFFF",
+            "accent": "#D4AF37"
+        },
+        "interactive": "#0F62FE",
+        "blue-60": "#0F62FE",
+        "green-60": "#198038",
+        "red-60": "#DA1E28",
+        "yellow-30": "#F1C21B",
+        "gray-10": "#F4F4F4",
+        "gray-100": "#161616"
+    },
+    "typography": {
+        "heading-1": {
+            "font-size": "36px",
+            "font-weight": 700,
+            "line-height": 1.25
+        },
+        "heading-2": {
+            "font-size": "30px",
+            "font-weight": 600,
+            "line-height": 1.375
+        },
+        "heading-3": {
+            "font-size": "24px",
+            "font-weight": 600,
+            "line-height": 1.375
+        },
+        "heading-4": {
+            "font-size": "20px",
+            "font-weight": 600,
+            "line-height": 1.5
+        },
+        "body": {
+            "font-size": "16px",
+            "font-weight": 400,
+            "line-height": 1.5
+        },
+        "body-sm": {
+            "font-size": "14px",
+            "font-weight": 400,
+            "line-height": 1.5
+        },
+        "caption": {
+            "font-size": "12px",
+            "font-weight": 400,
+            "line-height": 1.5
+        },
+        "label": {
+            "font-size": "14px",
+            "font-weight": 500,
+            "line-height": 1
+        }
+    },
+    "spacing": {
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "11": "44px",
+        "12": "48px",
+        "16": "64px",
+        "24": "96px"
+    },
+    "shadow": {
+        "xs": "0 1px 2px rgba(0,0,0,0.05)",
+        "sm": "0 1px 3px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.06)",
+        "md": "0 4px 6px rgba(0,0,0,0.07), 0 8px 16px rgba(0,0,0,0.06)",
+        "lg": "0 8px 16px rgba(0,0,0,0.08), 0 16px 32px rgba(0,0,0,0.08)",
+        "xl": "0 16px 40px rgba(0,0,0,0.12), 0 32px 64px rgba(0,0,0,0.10)"
+    },
+    "animation": {
+        "duration": {
+            "fast": "110ms",
+            "moderate": "240ms",
+            "slow": "400ms"
+        },
+        "easing": {
+            "standard": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+            "entrance": "cubic-bezier(0, 0, 0.38, 0.9)",
+            "exit": "cubic-bezier(0.2, 0, 1, 0.9)"
+        }
+    },
+    "radius": {
+        "none": "0px",
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px",
+        "full": "9999px"
+    }
+}

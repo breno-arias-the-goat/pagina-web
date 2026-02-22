@@ -1,0 +1,92 @@
+{
+    "spacing": {
+        "0": {
+            "value": "0px"
+        },
+        "px": {
+            "value": "1px"
+        },
+        "1": {
+            "value": "4px",
+            "description": "Extra small — 4px base unit"
+        },
+        "2": {
+            "value": "8px",
+            "description": "Small"
+        },
+        "3": {
+            "value": "12px"
+        },
+        "4": {
+            "value": "16px",
+            "description": "Base component padding"
+        },
+        "5": {
+            "value": "20px"
+        },
+        "6": {
+            "value": "24px",
+            "description": "Medium spacing"
+        },
+        "7": {
+            "value": "28px"
+        },
+        "8": {
+            "value": "32px",
+            "description": "Large component padding"
+        },
+        "9": {
+            "value": "36px"
+        },
+        "10": {
+            "value": "40px"
+        },
+        "11": {
+            "value": "44px",
+            "description": "Apple HIG minimum touch target"
+        },
+        "12": {
+            "value": "48px",
+            "description": "Section padding small"
+        },
+        "14": {
+            "value": "56px"
+        },
+        "16": {
+            "value": "64px",
+            "description": "Section padding medium"
+        },
+        "20": {
+            "value": "80px"
+        },
+        "24": {
+            "value": "96px",
+            "description": "Section padding large"
+        },
+        "28": {
+            "value": "112px"
+        },
+        "32": {
+            "value": "128px"
+        },
+        "40": {
+            "value": "160px"
+        },
+        "48": {
+            "value": "192px"
+        },
+        "64": {
+            "value": "256px"
+        }
+    },
+    "touch-target": {
+        "min": {
+            "value": "44px",
+            "description": "Apple HIG minimum touch target"
+        },
+        "safe": {
+            "value": "48px",
+            "description": "Recommended touch target"
+        }
+    }
+}

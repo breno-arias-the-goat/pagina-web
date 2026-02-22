@@ -1,0 +1,79 @@
+{
+    "animations": {
+        "fadeIn": {
+            "keyframes": "@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }",
+            "duration": "300ms",
+            "easing": "ease-in-out",
+            "delay": "0ms",
+            "cssVar": "--animation-fade-in",
+            "cssValue": "fadeIn 300ms ease-in-out both",
+            "usage": "Elementos que aparecem na viewport, tooltips, modais"
+        },
+        "fadeOut": {
+            "keyframes": "@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }",
+            "duration": "200ms",
+            "easing": "ease-in",
+            "delay": "0ms",
+            "cssVar": "--animation-fade-out",
+            "cssValue": "fadeOut 200ms ease-in both",
+            "usage": "Elementos que desaparecem, fechamento de modais"
+        },
+        "slideUp": {
+            "keyframes": "@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }",
+            "duration": "300ms",
+            "easing": "ease-out",
+            "delay": "0ms",
+            "cssVar": "--animation-slide-up",
+            "cssValue": "slideUp 300ms ease-out both",
+            "usage": "Cards, seções, elementos que entram por baixo"
+        },
+        "slideDown": {
+            "keyframes": "@keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }",
+            "duration": "300ms",
+            "easing": "ease-out",
+            "delay": "0ms",
+            "cssVar": "--animation-slide-down",
+            "cssValue": "slideDown 300ms ease-out both",
+            "usage": "Dropdowns, notificações que entram pelo topo"
+        },
+        "scaleIn": {
+            "keyframes": "@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }",
+            "duration": "200ms",
+            "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            "delay": "0ms",
+            "cssVar": "--animation-scale-in",
+            "cssValue": "scaleIn 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both",
+            "usage": "Modais, popovers, elementos que crescem ao aparecer"
+        },
+        "pulse": {
+            "keyframes": "@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }",
+            "duration": "1500ms",
+            "easing": "ease-in-out",
+            "delay": "0ms",
+            "iterationCount": "infinite",
+            "cssVar": "--animation-pulse",
+            "cssValue": "pulse 1500ms ease-in-out infinite",
+            "usage": "Esqueletos de carregamento, indicadores de loading"
+        },
+        "shimmer": {
+            "keyframes": "@keyframes shimmer { from { background-position: -200% center; } to { background-position: 200% center; } }",
+            "duration": "1500ms",
+            "easing": "linear",
+            "delay": "0ms",
+            "iterationCount": "infinite",
+            "cssVar": "--animation-shimmer",
+            "cssValue": "shimmer 1500ms linear infinite",
+            "usage": "Loading skeleton de placeholders"
+        },
+        "spin": {
+            "keyframes": "@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }",
+            "duration": "700ms",
+            "easing": "linear",
+            "delay": "0ms",
+            "iterationCount": "infinite",
+            "cssVar": "--animation-spin",
+            "cssValue": "spin 700ms linear infinite",
+            "usage": "Ícone de loading, spinners"
+        }
+    }
+}

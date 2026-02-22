@@ -1,0 +1,47 @@
+/* =============================================================
+   Uni-Ball Design System — Shadow Custom Properties
+   Source of truth: shadows.json
+   ============================================================= */
+
+:root {
+    /* ── Shadow Scale ── */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 8px 16px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.08), 0 16px 32px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.10);
+
+    /* ── Special Shadows ── */
+    --shadow-gold: 0 4px 16px rgba(212, 175, 55, 0.3);
+    --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-none: none;
+}
+
+/* ── Utility Classes ── */
+.shadow-xs {
+    box-shadow: var(--shadow-xs);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.shadow-xl {
+    box-shadow: var(--shadow-xl);
+}
+
+.shadow-gold {
+    box-shadow: var(--shadow-gold);
+}
+
+.shadow-none {
+    box-shadow: none;
+}

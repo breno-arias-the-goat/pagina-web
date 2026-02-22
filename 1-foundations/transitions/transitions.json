@@ -1,0 +1,58 @@
+{
+    "transitions": {
+        "duration": {
+            "fast": {
+                "value": "150ms",
+                "cssVar": "--transition-fast",
+                "easing": "ease-in-out",
+                "fullValue": "150ms ease-in-out",
+                "usage": "Hover de cor, mudança de opacidade, micro-interações"
+            },
+            "base": {
+                "value": "300ms",
+                "cssVar": "--transition-base",
+                "easing": "ease-in-out",
+                "fullValue": "300ms ease-in-out",
+                "usage": "Transições padrão: botões, links, cards"
+            },
+            "slow": {
+                "value": "500ms",
+                "cssVar": "--transition-slow",
+                "easing": "ease-in-out",
+                "fullValue": "500ms ease-in-out",
+                "usage": "Animações mais longas: modais, drawers, painéis"
+            }
+        },
+        "easing": {
+            "standard": {
+                "value": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+                "cssVar": "--easing-standard",
+                "usage": "Transições padrão de UI"
+            },
+            "entrance": {
+                "value": "cubic-bezier(0, 0, 0.38, 0.9)",
+                "cssVar": "--easing-entrance",
+                "usage": "Elementos que entram na tela"
+            },
+            "exit": {
+                "value": "cubic-bezier(0.2, 0, 1, 0.9)",
+                "cssVar": "--easing-exit",
+                "usage": "Elementos que saem da tela"
+            },
+            "bounce": {
+                "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                "cssVar": "--easing-bounce",
+                "usage": "Animações com leve overshoot, feel premium"
+            }
+        },
+        "properties": {
+            "color": "color var(--transition-fast)",
+            "backgroundColor": "background-color var(--transition-fast)",
+            "boxShadow": "box-shadow var(--transition-base)",
+            "transform": "transform var(--transition-base)",
+            "opacity": "opacity var(--transition-fast)",
+            "border": "border-color var(--transition-fast)",
+            "all": "all var(--transition-base)"
+        }
+    }
+}

@@ -1,0 +1,146 @@
+{
+  "colorPalette": {
+    "description": "Uni-Ball Design System — Apple-style palette: Black · White · Illuminated Silver",
+    "poles": {
+      "black": {
+        "value": "#000000",
+        "usage": "Page background (dark), primary text"
+      },
+      "white": {
+        "value": "#ffffff",
+        "usage": "Page background (light), inverse text"
+      }
+    },
+    "silver": {
+      "description": "Full silver scale inspired by Apple's Human Interface Guidelines",
+      "5": {
+        "value": "#fbfbfd",
+        "usage": "Apple page background, hover surface"
+      },
+      "10": {
+        "value": "#f5f5f7",
+        "usage": "Subtle backgrounds, disabled surfaces"
+      },
+      "20": {
+        "value": "#e5e5ea",
+        "usage": "Hover surfaces, secondary borders"
+      },
+      "30": {
+        "value": "#d1d1d6",
+        "usage": "Borders, dividers"
+      },
+      "40": {
+        "value": "#c7c7cc",
+        "usage": "Mid-light silver, separator lines"
+      },
+      "50": {
+        "value": "#aeaeb2",
+        "usage": "True silver — badge accent, icon tint"
+      },
+      "60": {
+        "value": "#98989d",
+        "usage": "Tertiary icon color"
+      },
+      "70": {
+        "value": "#86868b",
+        "usage": "Apple body-copy gray, captions"
+      },
+      "80": {
+        "value": "#636366",
+        "usage": "Disabled text"
+      },
+      "90": {
+        "value": "#3a3a3c",
+        "usage": "Dark surface borders, subtext on dark"
+      },
+      "95": {
+        "value": "#2c2c2e",
+        "usage": "Elevated dark surface"
+      },
+      "100": {
+        "value": "#1c1c1e",
+        "usage": "Apple near-black, dark bg"
+      }
+    },
+    "gradients": {
+      "silver": {
+        "value": "linear-gradient(135deg, #aeaeb2 0%, #f5f5f7 38%, #e5e5ea 55%, #c7c7cc 72%, #86868b 100%)",
+        "usage": "Silver CTA buttons, badge accents, premium highlights"
+      },
+      "silverSubtle": {
+        "value": "linear-gradient(135deg, #d1d1d6 0%, #f5f5f7 50%, #c7c7cc 100%)",
+        "usage": "Dividers, subtle surface accents"
+      },
+      "darkHero": {
+        "value": "linear-gradient(160deg, #000000 0%, #1c1c1e 50%, #0a0a0a 100%)",
+        "usage": "Hero sections, full-bleed dark panels"
+      }
+    },
+    "status": {
+      "success": {
+        "bg": "#f0faf4",
+        "text": "#1a7f4b",
+        "border": "#34c759",
+        "note": "Apple green"
+      },
+      "warning": {
+        "bg": "#fffbeb",
+        "text": "#7a5800",
+        "border": "#f5a623",
+        "note": "Amber"
+      },
+      "danger": {
+        "bg": "#fff1f2",
+        "text": "#c0001a",
+        "border": "#ff3b30",
+        "note": "Apple red"
+      },
+      "info": {
+        "bg": "#f5f5f7",
+        "text": "#3a3a3c",
+        "border": "#aeaeb2",
+        "note": "Silver-tinted"
+      }
+    }
+  },
+  "semanticTokens": {
+    "light": {
+      "--color-bg": "#ffffff",
+      "--color-bg-subtle": "#f5f5f7",
+      "--color-surface": "#ffffff",
+      "--color-surface-raised": "#fbfbfd",
+      "--color-text-primary": "#1d1d1f",
+      "--color-text-secondary": "#6e6e73",
+      "--color-text-tertiary": "#86868b",
+      "--color-text-disabled": "#aeaeb2",
+      "--color-text-inverse": "#ffffff",
+      "--color-text-link": "#1d1d1f",
+      "--color-border": "#d2d2d7",
+      "--color-border-strong": "#98989d",
+      "--color-border-subtle": "#e5e5ea",
+      "--color-interactive": "#1d1d1f",
+      "--color-interactive-text": "#ffffff",
+      "--color-interactive-hover": "#3a3a3c",
+      "--color-interactive-secondary": "#f5f5f7"
+    },
+    "dark": {
+      "--color-bg": "#000000",
+      "--color-bg-subtle": "#1c1c1e",
+      "--color-surface": "#1c1c1e",
+      "--color-surface-raised": "#2c2c2e",
+      "--color-text-primary": "#f5f5f7",
+      "--color-text-secondary": "#a1a1a6",
+      "--color-text-tertiary": "#86868b",
+      "--color-text-disabled": "#636366",
+      "--color-text-inverse": "#000000",
+      "--color-text-link": "#f5f5f7",
+      "--color-border": "#3a3a3c",
+      "--color-border-strong": "#636366",
+      "--color-border-subtle": "#2c2c2e",
+      "--color-interactive": "#ffffff",
+      "--color-interactive-text": "#000000",
+      "--color-interactive-hover": "#e5e5ea",
+      "--color-interactive-secondary": "#2c2c2e"
+    }
+  }
+}

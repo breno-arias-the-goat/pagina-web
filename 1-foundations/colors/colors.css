@@ -1,0 +1,45 @@
+/* =============================================================
+   Uni-Ball Design System — Color Custom Properties
+   Source of truth: colors.json
+   ============================================================= */
+
+:root {
+    /* ── Primary ── */
+    --color-primary-black: #000000;
+    --color-primary-dark-gray: #1A1A1A;
+    --color-primary-medium-gray: #333333;
+
+    /* ── Secondary ── */
+    --color-secondary-white: #FFFFFF;
+    --color-secondary-off-white: #F9F9F9;
+    --color-secondary-light-gray: #F4F4F4;
+
+    /* ── Accent ── */
+    --color-accent-gold: #D4AF37;
+    --color-accent-gold-dark: #B8860B;
+    --color-accent-silver: #C0C0C0;
+
+    /* ── Semantic ── */
+    --color-semantic-success: #4CAF50;
+    --color-semantic-success-light: #E8F5E9;
+    --color-semantic-error: #F44336;
+    --color-semantic-error-light: #FFEBEE;
+    --color-semantic-warning: #FFC107;
+    --color-semantic-warning-light: #FFF8E1;
+    --color-semantic-info: #2196F3;
+    --color-semantic-info-light: #E3F2FD;
+
+    /* ── Borders ── */
+    --color-border-light: #E0E0E0;
+    --color-border-medium: #BDBDBD;
+    --color-border-dark: #9E9E9E;
+
+    /* ── Disabled ── */
+    --color-disabled: #E0E0E0;
+    --color-disabled-text: #9E9E9E;
+
+    /* ── RGB values for rgba() use ── */
+    --color-black-rgb: 0, 0, 0;
+    --color-gold-rgb: 212, 175, 55;
+    --color-white-rgb: 255, 255, 255;
+}

@@ -1,0 +1,314 @@
+/**
+ * variables.css — Uni-Ball Design System
+ * Apple-style palette: Black · White · Illuminated Silver
+ * Import this first, before any other stylesheet.
+ */
+
+/* Fonts — Montserrat (headings) + Inter (body) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ─────────────────────────────────────────────────────────
+   SILVER GRADIENT — the "illuminated silver" accent.
+   Use as background-image on badges, CTAs, and accents.
+   ───────────────────────────────────────────────────────── */
+:root {
+    --gradient-silver:
+        linear-gradient(135deg,
+            #aeaeb2 0%,
+            #f5f5f7 38%,
+            #e5e5ea 55%,
+            #c7c7cc 72%,
+            #86868b 100%);
+
+    --gradient-silver-subtle:
+        linear-gradient(135deg,
+            #d1d1d6 0%,
+            #f5f5f7 50%,
+            #c7c7cc 100%);
+
+    --gradient-dark-hero:
+        linear-gradient(160deg,
+            #000000 0%,
+            #1c1c1e 50%,
+            #0a0a0a 100%);
+
+    /* ── Silver Scale ──────────────────────────── */
+    --color-silver-5: #fbfbfd;
+    /* Apple page background */
+    --color-silver-10: #f5f5f7;
+    /* Apple subtle bg        */
+    --color-silver-20: #e5e5ea;
+    --color-silver-30: #d1d1d6;
+    --color-silver-40: #c7c7cc;
+    /* Mid-light silver       */
+    --color-silver-50: #aeaeb2;
+    /* True silver            */
+    --color-silver-60: #98989d;
+    --color-silver-70: #86868b;
+    /* Apple body-copy gray   */
+    --color-silver-80: #636366;
+    --color-silver-90: #3a3a3c;
+    /* Dark surface           */
+    --color-silver-95: #2c2c2e;
+    --color-silver-100: #1c1c1e;
+    /* Apple near-black       */
+
+    /* ── Absolute poles ────────────────────────── */
+    --color-black: #000000;
+    --color-white: #ffffff;
+
+    /* ── Semantic status (muted, silver-tinted) ── */
+    /* Success */
+    --color-success-bg: #f0faf4;
+    --color-success-text: #1a7f4b;
+    --color-success-border: #34c759;
+    /* Apple green */
+
+    /* Warning */
+    --color-warning-bg: #fffbeb;
+    --color-warning-text: #7a5800;
+    --color-warning-border: #f5a623;
+
+    /* Danger */
+    --color-danger-bg: #fff1f2;
+    --color-danger-text: #c0001a;
+    --color-danger-border: #ff3b30;
+    /* Apple red */
+
+    /* Info (silver-blue tint) */
+    --color-info-bg: #f5f5f7;
+    --color-info-text: #3a3a3c;
+    --color-info-border: #aeaeb2;
+
+    /* ── Semantic Light Theme (default) ──────────
+     Pure white surfaces, near-black text,
+     silver borders, black buttons.
+     ─────────────────────────────────────────── */
+    --color-bg: #ffffff;
+    --color-bg-subtle: #f5f5f7;
+    /* Apple's light-mode page bg */
+    --color-surface: #ffffff;
+    --color-surface-raised: #fbfbfd;
+    --color-surface-overlay: rgba(255, 255, 255, 0.85);
+
+    --color-text-primary: #1d1d1f;
+    /* Apple's near-black     */
+    --color-text-secondary: #6e6e73;
+    /* Apple's secondary text */
+    --color-text-tertiary: #86868b;
+    /* Apple's caption gray   */
+    --color-text-disabled: #aeaeb2;
+    --color-text-inverse: #ffffff;
+    --color-text-link: #1d1d1f;
+    /* Links are dark, not blue */
+
+    --color-border: #d2d2d7;
+    /* Apple's hairline border  */
+    --color-border-strong: #98989d;
+    --color-border-subtle: #e5e5ea;
+
+    /* Interactive — black button on light, white button on dark */
+    --color-interactive: #1d1d1f;
+    --color-interactive-text: #ffffff;
+    --color-interactive-hover: #3a3a3c;
+    --color-interactive-secondary: #f5f5f7;
+    --color-interactive-secondary-hover: #e5e5ea;
+
+    /* Silver accent (for decorative borders, highlights) */
+    --color-accent-silver: #aeaeb2;
+    --color-accent-glow: rgba(174, 174, 178, 0.25);
+
+    /* ── Typography ───────────────────────────── */
+    --font-heading: 'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', monospace;
+
+    --text-xs: 0.75rem;
+    /* 12px */
+    --text-sm: 0.875rem;
+    /* 14px */
+    --text-base: 1rem;
+    /* 16px */
+    --text-lg: 1.125rem;
+    /* 18px */
+    --text-xl: 1.25rem;
+    /* 20px */
+    --text-2xl: 1.5rem;
+    /* 24px */
+    --text-3xl: 1.875rem;
+    /* 30px */
+    --text-4xl: 2.25rem;
+    /* 36px */
+    --text-5xl: 3rem;
+    /* 48px */
+    --text-6xl: 3.75rem;
+    /* 60px */
+    --text-7xl: 4.5rem;
+    /* 72px */
+
+    --font-light: 300;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    --leading-tight: 1.1;
+    --leading-snug: 1.3;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+
+    /* ── Spacing (4px base grid) ──────────────── */
+    --space-1: 0.25rem;
+    /*  4px */
+    --space-2: 0.5rem;
+    /*  8px */
+    --space-3: 0.75rem;
+    /* 12px */
+    --space-4: 1rem;
+    /* 16px */
+    --space-5: 1.25rem;
+    /* 20px */
+    --space-6: 1.5rem;
+    /* 24px */
+    --space-8: 2rem;
+    /* 32px */
+    --space-10: 2.5rem;
+    /* 40px */
+    --space-12: 3rem;
+    /* 48px */
+    --space-16: 4rem;
+    /* 64px */
+    --space-20: 5rem;
+    /* 80px */
+    --space-24: 6rem;
+    /* 96px */
+    --touch-target-min: 2.75rem;
+    /* 44px */
+
+    /* ── Elevation / Shadows ──────────────────── */
+    --shadow-none: none;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.07), 0 20px 40px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.10), 0 40px 80px rgba(0, 0, 0, 0.08);
+    /* Silver glow shadow for accent elements */
+    --shadow-silver: 0 0 0 1px rgba(174, 174, 178, 0.3),
+        0 4px 20px rgba(174, 174, 178, 0.2),
+        0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-silver-lg: 0 0 0 1px rgba(174, 174, 178, 0.4),
+        0 8px 40px rgba(174, 174, 178, 0.25),
+        0 20px 60px rgba(0, 0, 0, 0.12);
+
+    --focus-ring: 0 0 0 3px rgba(0, 0, 0, 0.18);
+
+    /* ── Border Radius ────────────────────────── */
+    --radius-none: 0;
+    --radius-xs: 0.25rem;
+    /*  4px */
+    --radius-sm: 0.5rem;
+    /*  8px */
+    --radius-md: 0.75rem;
+    /* 12px — Apple uses ~12px */
+    --radius-lg: 1rem;
+    /* 16px */
+    --radius-xl: 1.25rem;
+    /* 20px */
+    --radius-2xl: 1.75rem;
+    /* 28px */
+    --radius-3xl: 2.5rem;
+    /* 40px — large Apple cards */
+    --radius-full: 9999px;
+
+    --radius-button: var(--radius-full);
+    /* Apple uses pill buttons */
+    --radius-card: var(--radius-2xl);
+    --radius-badge: var(--radius-full);
+    --radius-input: var(--radius-md);
+
+    /* ── Motion ───────────────────────────────── */
+    --duration-instant: 70ms;
+    --duration-fast: 150ms;
+    --duration-moderate: 240ms;
+    --duration-slow: 400ms;
+    --duration-slower: 700ms;
+
+    --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Apple's standard */
+    --ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+    /* Material decelerate */
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    /* Material accelerate */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-linear: cubic-bezier(0, 0, 1, 1);
+
+    --transition-base: var(--duration-moderate) var(--ease-standard);
+    --transition-fast: var(--duration-fast) var(--ease-standard);
+    --transition-enter: var(--duration-slow) var(--ease-entrance);
+    --transition-exit: var(--duration-moderate) var(--ease-exit);
+    --transition-spring: var(--duration-moderate) var(--ease-spring);
+}
+
+/* ── Dark Theme — Apple.com style ──────────────
+   True black backgrounds, pure white text,
+   silver borders and white buttons.
+   ─────────────────────────────────────────────── */
+[data-theme="dark"] {
+    --color-bg: #000000;
+    --color-bg-subtle: #1c1c1e;
+    --color-surface: #1c1c1e;
+    --color-surface-raised: #2c2c2e;
+    --color-surface-overlay: rgba(0, 0, 0, 0.75);
+
+    --color-text-primary: #f5f5f7;
+    --color-text-secondary: #a1a1a6;
+    --color-text-tertiary: #86868b;
+    --color-text-disabled: #636366;
+    --color-text-inverse: #000000;
+    --color-text-link: #f5f5f7;
+
+    --color-border: #3a3a3c;
+    --color-border-strong: #636366;
+    --color-border-subtle: #2c2c2e;
+
+    --color-interactive: #ffffff;
+    --color-interactive-text: #000000;
+    --color-interactive-hover: #e5e5ea;
+    --color-interactive-secondary: #2c2c2e;
+    --color-interactive-secondary-hover: #3a3a3c;
+
+    --color-accent-glow: rgba(174, 174, 178, 0.15);
+
+    /* Status colors are the same in dark (they have their own bg) */
+    --color-success-bg: rgba(52, 199, 89, 0.12);
+    --color-success-text: #34c759;
+    --color-warning-bg: rgba(245, 166, 35, 0.12);
+    --color-warning-text: #f5a623;
+    --color-danger-bg: rgba(255, 59, 48, 0.12);
+    --color-danger-text: #ff3b30;
+    --color-info-bg: rgba(174, 174, 178, 0.10);
+    --color-info-text: #aeaeb2;
+    --color-info-border: #636366;
+
+    /* Shadows tighter on dark (less visible) */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.5), 0 20px 40px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.6), 0 40px 80px rgba(0, 0, 0, 0.5);
+    --shadow-silver: 0 0 0 1px rgba(174, 174, 178, 0.2),
+        0 4px 20px rgba(174, 174, 178, 0.1),
+        0 8px 32px rgba(0, 0, 0, 0.4);
+
+    --focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+/* ── Reduced Motion ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

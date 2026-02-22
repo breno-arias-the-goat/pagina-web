@@ -1,0 +1,162 @@
+/* =============================================================
+   Uni-Ball Design System — Animation Keyframes & Properties
+   Source of truth: animations.json
+   ============================================================= */
+
+/* ── Keyframes ── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: -200% center;
+    }
+
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── CSS Custom Properties ── */
+:root {
+    --animation-fade-in: fadeIn 300ms ease-in-out both;
+    --animation-fade-out: fadeOut 200ms ease-in both;
+    --animation-slide-up: slideUp 300ms ease-out both;
+    --animation-slide-down: slideDown 300ms ease-out both;
+    --animation-scale-in: scaleIn 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    --animation-pulse: pulse 1500ms ease-in-out infinite;
+    --animation-shimmer: shimmer 1500ms linear infinite;
+    --animation-spin: spin 700ms linear infinite;
+}
+
+/* ── Utility Classes ── */
+.animate-fade-in {
+    animation: var(--animation-fade-in);
+}
+
+.animate-fade-out {
+    animation: var(--animation-fade-out);
+}
+
+.animate-slide-up {
+    animation: var(--animation-slide-up);
+}
+
+.animate-slide-down {
+    animation: var(--animation-slide-down);
+}
+
+.animate-scale-in {
+    animation: var(--animation-scale-in);
+}
+
+.animate-pulse {
+    animation: var(--animation-pulse);
+}
+
+.animate-spin {
+    animation: var(--animation-spin);
+}
+
+/* ── Skeleton / Loading Shimmer ── */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--color-secondary-light-gray) 25%,
+            var(--color-secondary-off-white) 50%,
+            var(--color-secondary-light-gray) 75%);
+    background-size: 200% 100%;
+    animation: var(--animation-shimmer);
+    border-radius: 4px;
+}
+
+/* ── Accessibility: Respect reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-fade-in,
+    .animate-fade-out,
+    .animate-slide-up,
+    .animate-slide-down,
+    .animate-scale-in,
+    .animate-pulse,
+    .animate-spin,
+    .skeleton {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

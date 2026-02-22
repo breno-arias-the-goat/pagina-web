@@ -1,0 +1,179 @@
+/* =============================================================
+   Uni-Ball Design System — Typography Custom Properties
+   Source of truth: typography.json
+   ============================================================= */
+
+/* ── Google Fonts Import ── */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    /* ── Font Families ── */
+    --font-family-heading: 'Montserrat', Arial, sans-serif;
+    --font-family-body: 'Inter', Helvetica, sans-serif;
+
+    /* ── H1 ── */
+    --typography-h1-size: 48px;
+    --typography-h1-weight: 700;
+    --typography-h1-lh: 1.2;
+    --typography-h1-ls: -0.5px;
+    --typography-h1-family: var(--font-family-heading);
+
+    /* ── H2 ── */
+    --typography-h2-size: 36px;
+    --typography-h2-weight: 700;
+    --typography-h2-lh: 1.3;
+    --typography-h2-ls: -0.3px;
+    --typography-h2-family: var(--font-family-heading);
+
+    /* ── H3 ── */
+    --typography-h3-size: 24px;
+    --typography-h3-weight: 600;
+    --typography-h3-lh: 1.4;
+    --typography-h3-ls: 0px;
+    --typography-h3-family: var(--font-family-heading);
+
+    /* ── H4 ── */
+    --typography-h4-size: 20px;
+    --typography-h4-weight: 600;
+    --typography-h4-lh: 1.4;
+    --typography-h4-ls: 0px;
+    --typography-h4-family: var(--font-family-heading);
+
+    /* ── Body Large ── */
+    --typography-body-large-size: 18px;
+    --typography-body-large-weight: 400;
+    --typography-body-large-lh: 1.6;
+    --typography-body-large-family: var(--font-family-body);
+
+    /* ── Body ── */
+    --typography-body-size: 16px;
+    --typography-body-weight: 400;
+    --typography-body-lh: 1.6;
+    --typography-body-family: var(--font-family-body);
+
+    /* ── Body Small ── */
+    --typography-body-small-size: 14px;
+    --typography-body-small-weight: 400;
+    --typography-body-small-lh: 1.5;
+    --typography-body-small-family: var(--font-family-body);
+
+    /* ── Caption ── */
+    --typography-caption-size: 12px;
+    --typography-caption-weight: 500;
+    --typography-caption-lh: 1.4;
+    --typography-caption-ls: 0.2px;
+    --typography-caption-family: var(--font-family-body);
+
+    /* ── Button ── */
+    --typography-button-size: 16px;
+    --typography-button-weight: 600;
+    --typography-button-lh: 1.5;
+    --typography-button-ls: 0.3px;
+    --typography-button-family: var(--font-family-body);
+}
+
+/* ── Semantic Element Styles ── */
+h1 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h1-size);
+    font-weight: var(--typography-h1-weight);
+    line-height: var(--typography-h1-lh);
+    letter-spacing: var(--typography-h1-ls);
+}
+
+h2 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h2-size);
+    font-weight: var(--typography-h2-weight);
+    line-height: var(--typography-h2-lh);
+    letter-spacing: var(--typography-h2-ls);
+}
+
+h3 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h3-size);
+    font-weight: var(--typography-h3-weight);
+    line-height: var(--typography-h3-lh);
+}
+
+h4 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h4-size);
+    font-weight: var(--typography-h4-weight);
+    line-height: var(--typography-h4-lh);
+}
+
+p {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-body-size);
+    font-weight: var(--typography-body-weight);
+    line-height: var(--typography-body-lh);
+}
+
+/* ── Utility Classes ── */
+.text-h1 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h1-size);
+    font-weight: var(--typography-h1-weight);
+    line-height: var(--typography-h1-lh);
+    letter-spacing: var(--typography-h1-ls);
+}
+
+.text-h2 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h2-size);
+    font-weight: var(--typography-h2-weight);
+    line-height: var(--typography-h2-lh);
+    letter-spacing: var(--typography-h2-ls);
+}
+
+.text-h3 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h3-size);
+    font-weight: var(--typography-h3-weight);
+    line-height: var(--typography-h3-lh);
+}
+
+.text-h4 {
+    font-family: var(--font-family-heading);
+    font-size: var(--typography-h4-size);
+    font-weight: var(--typography-h4-weight);
+    line-height: var(--typography-h4-lh);
+}
+
+.text-body-large {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-body-large-size);
+    font-weight: var(--typography-body-large-weight);
+    line-height: var(--typography-body-large-lh);
+}
+
+.text-body {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-body-size);
+    font-weight: var(--typography-body-weight);
+    line-height: var(--typography-body-lh);
+}
+
+.text-body-small {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-body-small-size);
+    font-weight: var(--typography-body-small-weight);
+    line-height: var(--typography-body-small-lh);
+}
+
+.text-caption {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-caption-size);
+    font-weight: var(--typography-caption-weight);
+    line-height: var(--typography-caption-lh);
+    letter-spacing: var(--typography-caption-ls);
+}
+
+.text-button {
+    font-family: var(--font-family-body);
+    font-size: var(--typography-button-size);
+    font-weight: var(--typography-button-weight);
+    line-height: var(--typography-button-lh);
+    letter-spacing: var(--typography-button-ls);
+}

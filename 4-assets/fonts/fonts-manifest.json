@@ -1,0 +1,38 @@
+{
+    "fonts": {
+        "heading": {
+            "family": "Montserrat",
+            "source": "Google Fonts",
+            "url": "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap",
+            "selfHosted": {
+                "600": {
+                    "woff2": "fonts/Montserrat-SemiBold.woff2",
+                    "format": "woff2"
+                },
+                "700": {
+                    "woff2": "fonts/Montserrat-Bold.woff2",
+                    "format": "woff2"
+                }
+            }
+        },
+        "body": {
+            "family": "Inter",
+            "source": "Google Fonts",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+            "selfHosted": {
+                "400": {
+                    "woff2": "fonts/Inter-Regular.woff2",
+                    "format": "woff2"
+                },
+                "500": {
+                    "woff2": "fonts/Inter-Medium.woff2",
+                    "format": "woff2"
+                },
+                "600": {
+                    "woff2": "fonts/Inter-SemiBold.woff2",
+                    "format": "woff2"
+                }
+            }
+        }
+    }
+}

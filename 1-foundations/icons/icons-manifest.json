@@ -1,0 +1,42 @@
+{
+    "icons": {
+        "version": "1.0.0",
+        "format": "SVG",
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 2,
+        "style": "outline",
+        "icons": [
+            {
+                "name": "arrow-right",
+                "file": "svg/arrow-right.svg",
+                "usage": "CTAs, links, navegação direcional"
+            },
+            {
+                "name": "cart",
+                "file": "svg/cart.svg",
+                "usage": "Botão de carrinho, ícone de compra"
+            },
+            {
+                "name": "check",
+                "file": "svg/check.svg",
+                "usage": "Confirmação, sucesso, itens completos"
+            },
+            {
+                "name": "star",
+                "file": "svg/star.svg",
+                "usage": "Avaliações, favoritos, qualidade premium"
+            },
+            {
+                "name": "pen",
+                "file": "svg/pen.svg",
+                "usage": "Ícone do produto caneta"
+            }
+        ],
+        "guidelines": {
+            "size": "Use sempre 24x24px como tamanho padrão",
+            "color": "Herda cor do elemento pai via currentColor",
+            "accessibility": "Sempre inclua aria-label ou aria-hidden='true' quando decorativo",
+            "usage": "Nunca estilize o SVG com fill direto — use color CSS"
+        }
+    }
+}

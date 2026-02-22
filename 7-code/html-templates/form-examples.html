@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Examples — Uni-Ball Design System</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        body {
+            padding: 2rem;
+        }
+
+        .form-demo {
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8d8d8d;
+            margin: 2rem 0 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Form Examples</h1>
+
+    <p class="section-label">Inputs</p>
+    <div class="form-demo">
+        <div class="form-field">
+            <label class="form-label" for="name">Full Name <span class="form-label__required"
+                    aria-hidden>*</span></label>
+            <input class="input" id="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="form-field">
+            <label class="form-label" for="email">Email</label>
+            <input class="input" id="email" type="email" placeholder="you@example.com">
+            <p class="form-helper">We'll never share your email.</p>
+        </div>
+        <div class="form-field form-field--error">
+            <label class="form-label" for="invalid">Invalid Field</label>
+            <input class="input" id="invalid" type="text" value="bad@" aria-invalid="true">
+            <p class="form-helper form-helper--error" role="alert">Please enter a valid value.</p>
+        </div>
+        <div class="form-field">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="input textarea" id="message" rows="4" placeholder="Write your message..."></textarea>
+        </div>
+        <div class="form-field">
+            <label class="form-label" for="pen-type">Pen Type</label>
+            <select class="input" id="pen-type">
+                <option value="">Choose a type…</option>
+                <option value="rollerball">Rollerball</option>
+                <option value="gel">Gel</option>
+                <option value="ballpoint">Ballpoint</option>
+            </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <label style="font-size:0.875rem;font-weight:600;margin-bottom:0.25rem">Ink Color</label>
+            <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="radio" name="color" id="r-black" value="black" checked>
+                <label for="r-black">Black</label>
+            </div>
+            <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="radio" name="color" id="r-blue" value="blue">
+                <label for="r-blue">Blue</label>
+            </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start">
+            <input type="checkbox" id="agree" style="margin-top:3px">
+            <label for="agree">I agree to the Terms of Service</label>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit">Submit Order</button>
+    </div>
+</body>
+
+</html>

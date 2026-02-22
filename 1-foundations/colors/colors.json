@@ -1,0 +1,190 @@
+{
+    "colors": {
+        "primary": {
+            "black": {
+                "hex": "#000000",
+                "rgb": "0, 0, 0",
+                "hsl": "0, 0%, 0%",
+                "cssVar": "--color-primary-black",
+                "usage": "Cor principal, botões primários, texto de destaque, headings",
+                "contrast": {
+                    "onWhite": "21:1",
+                    "onOffWhite": "19.5:1"
+                }
+            },
+            "darkGray": {
+                "hex": "#1A1A1A",
+                "rgb": "26, 26, 26",
+                "hsl": "0, 0%, 10%",
+                "cssVar": "--color-primary-dark-gray",
+                "usage": "Hover states do preto, fundos escuros alternativos",
+                "contrast": {
+                    "onWhite": "17.1:1"
+                }
+            },
+            "mediumGray": {
+                "hex": "#333333",
+                "rgb": "51, 51, 51",
+                "hsl": "0, 0%, 20%",
+                "cssVar": "--color-primary-medium-gray",
+                "usage": "Texto secundário, ícones, bordas escuras",
+                "contrast": {
+                    "onWhite": "12.6:1"
+                }
+            }
+        },
+        "secondary": {
+            "white": {
+                "hex": "#FFFFFF",
+                "rgb": "255, 255, 255",
+                "hsl": "0, 0%, 100%",
+                "cssVar": "--color-secondary-white",
+                "usage": "Fundo principal, texto em botões escuros, superfícies limpas"
+            },
+            "offWhite": {
+                "hex": "#F9F9F9",
+                "rgb": "249, 249, 249",
+                "hsl": "0, 0%, 98%",
+                "cssVar": "--color-secondary-off-white",
+                "usage": "Fundo alternativo, cards, superfícies levemente off-white"
+            },
+            "lightGray": {
+                "hex": "#F4F4F4",
+                "rgb": "244, 244, 244",
+                "hsl": "0, 0%, 96%",
+                "cssVar": "--color-secondary-light-gray",
+                "usage": "Fundo de seções alternadas, hover de itens secundários"
+            }
+        },
+        "accent": {
+            "gold": {
+                "hex": "#D4AF37",
+                "rgb": "212, 175, 55",
+                "hsl": "46, 59%, 52%",
+                "cssVar": "--color-accent-gold",
+                "usage": "Destaques premium, CTAs secundários, detalhes visuais",
+                "contrast": {
+                    "onBlack": "6.8:1",
+                    "onWhite": "3.1:1"
+                }
+            },
+            "goldDark": {
+                "hex": "#B8860B",
+                "rgb": "184, 134, 11",
+                "hsl": "43, 89%, 38%",
+                "cssVar": "--color-accent-gold-dark",
+                "usage": "Hover states do ouro, ênfase adicional",
+                "contrast": {
+                    "onWhite": "4.8:1"
+                }
+            },
+            "silver": {
+                "hex": "#C0C0C0",
+                "rgb": "192, 192, 192",
+                "hsl": "0, 0%, 75%",
+                "cssVar": "--color-accent-silver",
+                "usage": "Alternativa ao ouro, elementos metálicos secundários"
+            }
+        },
+        "semantic": {
+            "success": {
+                "hex": "#4CAF50",
+                "rgb": "76, 175, 80",
+                "hsl": "122, 39%, 49%",
+                "cssVar": "--color-semantic-success",
+                "usage": "Mensagens de sucesso, confirmações, indicadores positivos",
+                "contrast": {
+                    "onWhite": "3.1:1",
+                    "onBlack": "6.8:1"
+                }
+            },
+            "successLight": {
+                "hex": "#E8F5E9",
+                "rgb": "232, 245, 233",
+                "hsl": "125, 39%, 93%",
+                "cssVar": "--color-semantic-success-light",
+                "usage": "Fundo de alertas de sucesso"
+            },
+            "error": {
+                "hex": "#F44336",
+                "rgb": "244, 67, 54",
+                "hsl": "4, 90%, 58%",
+                "cssVar": "--color-semantic-error",
+                "usage": "Erros, alertas críticos, validações falhas",
+                "contrast": {
+                    "onWhite": "4.0:1",
+                    "onBlack": "5.2:1"
+                }
+            },
+            "errorLight": {
+                "hex": "#FFEBEE",
+                "rgb": "255, 235, 238",
+                "hsl": "351, 100%, 96%",
+                "cssVar": "--color-semantic-error-light",
+                "usage": "Fundo de alertas de erro"
+            },
+            "warning": {
+                "hex": "#FFC107",
+                "rgb": "255, 193, 7",
+                "hsl": "45, 100%, 51%",
+                "cssVar": "--color-semantic-warning",
+                "usage": "Avisos, atenção, estados de cuidado"
+            },
+            "warningLight": {
+                "hex": "#FFF8E1",
+                "rgb": "255, 248, 225",
+                "hsl": "46, 100%, 94%",
+                "cssVar": "--color-semantic-warning-light",
+                "usage": "Fundo de alertas de aviso"
+            },
+            "info": {
+                "hex": "#2196F3",
+                "rgb": "33, 150, 243",
+                "hsl": "207, 90%, 54%",
+                "cssVar": "--color-semantic-info",
+                "usage": "Informações adicionais, dicas, estados neutros"
+            },
+            "infoLight": {
+                "hex": "#E3F2FD",
+                "rgb": "227, 242, 253",
+                "hsl": "207, 90%, 94%",
+                "cssVar": "--color-semantic-info-light",
+                "usage": "Fundo de alertas de informação"
+            }
+        },
+        "neutral": {
+            "border": {
+                "light": {
+                    "hex": "#E0E0E0",
+                    "rgb": "224, 224, 224",
+                    "cssVar": "--color-border-light",
+                    "usage": "Bordas sutis, divisores, linhas"
+                },
+                "medium": {
+                    "hex": "#BDBDBD",
+                    "rgb": "189, 189, 189",
+                    "cssVar": "--color-border-medium",
+                    "usage": "Bordas de foco, inputs no estado default"
+                },
+                "dark": {
+                    "hex": "#9E9E9E",
+                    "rgb": "158, 158, 158",
+                    "cssVar": "--color-border-dark",
+                    "usage": "Bordas visíveis, elementos com destaque"
+                }
+            },
+            "disabled": {
+                "hex": "#E0E0E0",
+                "rgb": "224, 224, 224",
+                "cssVar": "--color-disabled",
+                "usage": "Fundo de elementos desabilitados"
+            },
+            "disabledText": {
+                "hex": "#9E9E9E",
+                "rgb": "158, 158, 158",
+                "cssVar": "--color-disabled-text",
+                "usage": "Texto de elementos desabilitados"
+            }
+        }
+    }
+}

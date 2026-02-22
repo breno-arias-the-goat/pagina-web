@@ -1,0 +1,73 @@
+{
+    "animation": {
+        "duration": {
+            "instant": {
+                "value": "70ms",
+                "description": "Micro taps, press states"
+            },
+            "fast": {
+                "value": "150ms",
+                "description": "Checkbox, toggle, badge pulse"
+            },
+            "moderate": {
+                "value": "240ms",
+                "description": "Default — buttons, inputs, cards"
+            },
+            "slow": {
+                "value": "400ms",
+                "description": "Drawer, modal, large transitions"
+            },
+            "slower": {
+                "value": "700ms",
+                "description": "Hero entrance, page-level events"
+            }
+        },
+        "easing": {
+            "standard": {
+                "value": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+                "description": "Moving within screen"
+            },
+            "entrance": {
+                "value": "cubic-bezier(0, 0, 0.38, 0.9)",
+                "description": "Element enters viewport"
+            },
+            "exit": {
+                "value": "cubic-bezier(0.2, 0, 1, 0.9)",
+                "description": "Element leaves viewport"
+            },
+            "spring": {
+                "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                "description": "Expressive bounce / delight"
+            },
+            "linear": {
+                "value": "cubic-bezier(0, 0, 1, 1)",
+                "description": "Looping (spinners, shimmer)"
+            }
+        },
+        "semanticTransitions": {
+            "base": "240ms cubic-bezier(0.2, 0, 0.38, 0.9)",
+            "fast": "150ms cubic-bezier(0.2, 0, 0.38, 0.9)",
+            "enter": "400ms cubic-bezier(0, 0, 0.38, 0.9)",
+            "exit": "240ms cubic-bezier(0.2, 0, 1, 0.9)",
+            "spring": "240ms cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        "keyframes": {
+            "fadeIn": "from { opacity: 0 } to { opacity: 1 }",
+            "fadeUp": "from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: translateY(0) }",
+            "fadeLeft": "from { opacity: 0; transform: translateX(32px) } to { opacity: 1; transform: translateX(0) }",
+            "fadeRight": "from { opacity: 0; transform: translateX(-32px) } to { opacity: 1; transform: translateX(0) }",
+            "scaleIn": "from { opacity: 0; transform: scale(0.92) } to { opacity: 1; transform: scale(1) }",
+            "blurIn": "from { opacity: 0; filter: blur(8px); transform: translateY(12px) } to { opacity: 1; filter: blur(0); transform: translateY(0) }",
+            "bounceIn": "0% { opacity:0; transform:scale(.5) } 60% { opacity:1; transform:scale(1.08) } 80% { transform:scale(.97) } 100% { transform:scale(1) }",
+            "shimmer": "0% { background-position: -200% } 100% { background-position: 200% }",
+            "float": "0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) }",
+            "spin": "to { transform: rotate(360deg) }"
+        },
+        "scrollReveal": {
+            "threshold": "12%",
+            "rootMargin": "0px 0px -60px 0px",
+            "staggerStep": "80ms",
+            "maxStagger": 6
+        }
+    }
+}
